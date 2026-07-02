@@ -1,0 +1,2 @@
+# Synthetic data is generated locally into data/synthetic/ (git-ignored).
+# Regenerate with: python src/generate_synthetic_data.py --save-masks

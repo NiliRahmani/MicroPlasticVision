@@ -29,8 +29,9 @@ SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 if SRC not in sys.path:
     sys.path.insert(0, SRC)
 
-from segment_and_quantify import analyze_image  # noqa: E402
+from segment_and_quantify import analyze_image, set_global_seed  # noqa: E402
 
+set_global_seed()  # reproducible results across sessions
 sns.set_theme(style="whitegrid")
 PALETTE = {"before": "#4C72B0", "after": "#C44E52"}
 

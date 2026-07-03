@@ -104,10 +104,10 @@ def bullets(items, styles):
 def metrics_table(styles):
     header = ["Metric", "Before", "After", "Change", "Physical meaning"]
     rows = [
-        ["Equivalent diameter", "116.5 px", "40.8 px", "-65%", "fragmentation into smaller pieces"],
-        ["Circularity (4piA/P^2)", "0.81", "0.69", "-15%", "more irregular outlines"],
-        ["Edge roughness (FFT)*", "0.038", "0.083", "+118%", "jagged, degraded edges"],
-        ["Porosity (void fraction)", "0.004", "0.021", "+482%", "more pores / hollow interiors"],
+        ["Equivalent diameter", "123.0 px", "42.9 px", "-65%", "fragmentation into smaller pieces"],
+        ["Circularity (4piA/P^2)", "0.84", "0.68", "-19%", "more irregular outlines"],
+        ["Edge roughness (FFT)*", "0.022", "0.091", "+304%", "jagged, degraded edges"],
+        ["Porosity (void fraction)", "0.004", "0.025", "+476%", "more pores / hollow interiors"],
     ]
     data = [[Paragraph(h, styles["cellhdr"]) for h in header]]
     for r in rows:
@@ -231,7 +231,7 @@ def build():
     ], S)
     story += [
         Spacer(1, 0.05 * inch),
-        banner("Synthetic Evaluation Metrics &amp; ROI (seed 7)", S, NAVY),
+        banner("Synthetic Evaluation Metrics &amp; ROI (seed 42)", S, NAVY),
         Spacer(1, 0.06 * inch),
         Paragraph("Every metric moves in the physically expected direction for "
                   "degradation, validating that the automated measurements are "

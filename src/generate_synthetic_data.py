@@ -20,8 +20,8 @@ finally corrupted with electron-micrograph-style noise (Gaussian + Poisson/shot
 
 Usage
 -----
-    python src/generate_synthetic_data.py --out data/synthetic --n-before 40 \
-        --n-after 40 --size 1024 --seed 7 --save-masks
+    python src/generate_synthetic_data.py --out data/synthetic --n-before 20 \
+        --n-after 20 --size 1024 --seed 42 --save-masks
 
 Outputs
 -------
@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import random
 from dataclasses import dataclass
 
 import numpy as np
@@ -42,6 +43,23 @@ from skimage.draw import polygon as sk_polygon, disk as sk_disk
 from skimage.io import imsave
 from skimage.filters import gaussian
 from tqdm import tqdm
+
+# Canonical seed. Every stochastic step in this repo derives from it so that
+# each execution reproduces identical images, metrics, and figures.
+SEED = 42
+
+
+def set_global_seed(seed: int = SEED) -> None:
+    """Pin every RNG that any dependency might touch (belt-and-suspenders).
+
+    The generation itself is driven by an explicit ``numpy`` Generator seeded
+    with the same value; these global seeds additionally cover Python's
+    ``random`` and any library that reaches for the legacy global ``numpy``
+    state or hash randomization.
+    """
+    os.environ["PYTHONHASHSEED"] = str(seed)
+    random.seed(seed)
+    np.random.seed(seed)
 
 
 # --------------------------------------------------------------------------- #
@@ -229,14 +247,16 @@ def generate_dataset(out_dir: str, cfg: StateConfig, n_images: int, size: int,
 def main() -> None:
     p = argparse.ArgumentParser(description="Generate synthetic microplastic micrographs.")
     p.add_argument("--out", default="data/synthetic", help="output root directory")
-    p.add_argument("--n-before", type=int, default=40)
-    p.add_argument("--n-after", type=int, default=40)
+    p.add_argument("--n-before", type=int, default=20)
+    p.add_argument("--n-after", type=int, default=20)
     p.add_argument("--size", type=int, default=1024, help="image side length in px")
-    p.add_argument("--seed", type=int, default=7)
+    p.add_argument("--seed", type=int, default=SEED)
     p.add_argument("--save-masks", action="store_true",
                    help="also save ground-truth instance-label masks")
     args = p.parse_args()
 
+    # Pin all global RNGs, then drive generation from an explicit seeded Generator.
+    set_global_seed(args.seed)
     rng = np.random.default_rng(args.seed)
     os.makedirs(args.out, exist_ok=True)
     generate_dataset(args.out, BEFORE, args.n_before, args.size, rng, args.save_masks)

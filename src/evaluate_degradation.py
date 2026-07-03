@@ -33,7 +33,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-from segment_and_quantify import analyze_image
+from segment_and_quantify import analyze_image, set_global_seed, SEED
 
 sns.set_theme(style="whitegrid", context="talk")
 PALETTE = {"before": "#4C72B0", "after": "#C44E52"}
@@ -125,7 +125,11 @@ def main() -> None:
                    help="combined per-particle table written for reproducibility")
     p.add_argument("--pixel-size-um", type=float, default=None)
     p.add_argument("--min-area", type=int, default=150)
+    p.add_argument("--seed", type=int, default=SEED,
+                   help="global RNG seed for fully reproducible runs")
     args = p.parse_args()
+
+    set_global_seed(args.seed)
 
     if args.before_dir and args.after_dir:
         before = metrics_from_folder(args.before_dir, "before",

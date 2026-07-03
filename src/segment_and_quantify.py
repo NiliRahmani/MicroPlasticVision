@@ -47,6 +47,7 @@ from __future__ import annotations
 import argparse
 import glob
 import os
+import random
 
 import cv2
 import numpy as np
@@ -60,6 +61,19 @@ from skimage.measure import regionprops, label as sk_label, find_contours
 from skimage.morphology import (remove_small_objects, remove_small_holes,
                                 binary_opening, disk)
 from skimage.segmentation import watershed, clear_border
+
+# Canonical seed shared across the repo. Segmentation and morphometrics are
+# deterministic (Otsu, watershed, and regionprops carry no RNG), but we pin the
+# global RNGs anyway so every run is bit-for-bit reproducible even if a
+# dependency ever reaches for the global numpy / random state.
+SEED = 42
+
+
+def set_global_seed(seed: int = SEED) -> None:
+    """Pin Python, NumPy, and hash-seed RNGs for fully reproducible runs."""
+    os.environ["PYTHONHASHSEED"] = str(seed)
+    random.seed(seed)
+    np.random.seed(seed)
 
 
 # --------------------------------------------------------------------------- #
@@ -331,7 +345,11 @@ def main() -> None:
     p.add_argument("--pixel-size-um", type=float, default=None,
                    help="microns per pixel, to report physical units")
     p.add_argument("--min-area", type=int, default=150)
+    p.add_argument("--seed", type=int, default=SEED,
+                   help="global RNG seed for fully reproducible runs")
     args = p.parse_args()
+
+    set_global_seed(args.seed)
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
 

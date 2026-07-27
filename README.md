@@ -30,19 +30,18 @@ Recent electron-tomography work on photocatalytically degraded micro- and nanopl
 
 ---
 
-## 📈 The ROI: what an AI/Data collaborator adds
+## 📈 What this demonstrates
 
-This project is a working demonstration of a **plug-and-play computational layer** for an experimental lab, delivered by a collaborator whose background is a deliberate two-in-one fit:
+A **plug-and-play computational layer** that combines two skill sets on a single imaging problem:
 
-- **⚡ Layer 1 — Electrical Engineering / Signal Processing (raw-data handling).** Noisy micrographs, force curves, and sensor logs are just signals. Denoising, FFT-based feature extraction, and preprocessing are native skills — *your students don't have to become data engineers.*
-- **🧠 Layer 2 — Applied AI / Computer Vision (the intelligence).** Segmentation models, morphometric quantification, and automated before/after analysis that turn cleaned data into results and figures.
+- **⚡ Signal processing (raw-data handling).** Noisy micrographs are treated as signals: denoising, FFT-based feature extraction, and preprocessing.
+- **🧠 Applied AI / Computer Vision (the analysis).** Segmentation, morphometric quantification, and automated before/after analysis that turn cleaned images into results and figures.
 
-**The bottom line for the lab:**
+**What it delivers:**
 
-> ✅ **Eliminates the manual image-analysis bottleneck** — hundreds of particles quantified per frame.
-> ✅ **Requires zero bench space and zero safety onboarding** — I work on the *data*, not the chemistry.
-> ✅ **Complements your wet-lab team** rather than competing for equipment — they run experiments, I turn the output into results.
-> ✅ **Remote-native by construction** — data files travel; no physical presence required.
+> ✅ **Removes the manual image-analysis bottleneck** — hundreds of particles quantified per frame instead of a handful measured by hand.
+> ✅ **Deterministic and reproducible** — scripted, seeded, version-controlled CSVs and figures.
+> ✅ **Data-agnostic** — point it at your own TEM/SEM stacks; the same pipeline reports with no code changes.
 
 ---
 
